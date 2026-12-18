@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  :root.dark,
+  [data-theme='dark'] {
+    /* Semantic Design Tokens - Midnight + Electric Cyan (Dark-Mode-First) */
+    --background: #080B12;
+    --surface: #0F141D;
+    --surface-elevated: #151C27;
+    --surface-muted: #111823;
+    --surface-subtle: #0C1119;
+
+    --foreground: #F1F5F9;
+    --muted: #94A3B8;
+    --muted-foreground: #64748B;
+
+    --border: #1E293B;
+    --border-strong: #334155;
+
+    --primary: #22D3EE;
+    --primary-hover: #06B6D4;
+    --primary-soft: rgba(34, 211, 238, 0.12);
+
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.12);
+
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.12);
+
+    --danger: #FB7185;
+    --danger-soft: rgba(251, 113, 133, 0.12);
+
+    --info: #60A5FA;
+
+    --input: #0B1018;
+    --ring: rgba(34, 211, 238, 0.30);
+
+    /* Token Aliases */
+    --bg-app: var(--background);
+    --bg-surface: var(--surface);
+    --bg-surface-subtle: var(--surface-subtle);
+    --border-subtle: var(--border);
+    --text-primary: var(--foreground);
+    --text-secondary: var(--muted);
+    --text-tertiary: var(--muted-foreground);
+    --brand-primary: var(--primary);
+    --brand-primary-hover: var(--primary-hover);
+    --brand-primary-soft: var(--primary-soft);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    color: var(--foreground);
+    background-color: var(--background);
+    min-height: 100vh;
+    letter-spacing: -0.011em;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Unlayered link colors must NOT override button text inside links */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle theme transition */
+html.theme-ready,
+html.theme-ready body,
+html.theme-ready nav,
+html.theme-ready main,
+html.theme-ready .theme-transition {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready,
+  html.theme-ready body,
+  html.theme-ready nav,
+  html.theme-ready main,
+  html.theme-ready .theme-transition,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Animations & Utilities ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass-panel,
+.glass-panel-dark {
+  background: rgba(15, 20, 29, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+/* Toast container */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-container > * {
+  pointer-events: auto;
+}
